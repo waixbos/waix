@@ -22,13 +22,10 @@ Repositorio maestro público y gratuito de **Waix Dios**. Desde aquí cada dispo
 
 ## Clonar en un comando
 
-Puerta pública en Cloudflare Workers (o el script directo del fork):
+Puerta pública en Cloudflare Workers:
 
 ```bash
-# Perfil telefono-6gb desde el fork
-curl -fsSL "https://raw.githubusercontent.com/waixbos/waix/master/waix-dios/clonar.sh" | bash -s -- --perfil telefono-6gb
-
-# Autodetección mediante la puerta
+# Autodetección de hardware
 curl -fsSL "https://waix-dios.waxfitogf.workers.dev/clonar" | bash
 
 # Con perfil y carpeta explícitos

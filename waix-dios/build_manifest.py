@@ -9,7 +9,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 VERSION = "1.0.0"
-REPO = "waixbos/waix"
+REPO = "FitoGF/waix"
 RAMA = "master"
 BASE_RAW_URL = f"https://raw.githubusercontent.com/{REPO}/{RAMA}/waix-dios"
 

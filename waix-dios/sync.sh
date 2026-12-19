@@ -7,7 +7,7 @@ PUERTA="${WAIX_PUERTA_DEFAULT:-https://waix-dios.waxfitogf.workers.dev}"
 PERFIL=""
 FORZAR=0
 MANIFEST_LOCAL=""
-RAW_BASE="https://raw.githubusercontent.com/waixbos/waix/master/waix-dios"
+RAW_BASE="https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios"
 
 uso() {
   cat <<'EOF'

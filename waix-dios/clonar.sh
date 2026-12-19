@@ -7,7 +7,7 @@ PERFIL="${WAIX_PERFIL_DEFAULT:-}"
 DESTINO="${WAIX_DESTINO_DEFAULT:-./waix-local}"
 MANIFEST_LOCAL=""
 FORZAR_RAW=0
-RAW_BASE="https://raw.githubusercontent.com/waixbos/waix/master/waix-dios"
+RAW_BASE="https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios"
 
 uso() {
   cat <<'EOF'
@@ -117,17 +117,20 @@ else
   curl -fsSL --connect-timeout 10 --max-time 25 "${RAW_BASE}/manifest.json" -o "$MANIFEST_TMP"
 fi
 
-if [[ -z "$MANIFEST_LOCAL" ]] && ! python3 - "$MANIFEST_TMP" <<'PY'
+if [[ -z "$MANIFEST_LOCAL" ]] && python3 - "$MANIFEST_TMP" "$PERFIL" "$OS_DET" "$RAM_DET" <<'PY'
 import json, sys
 
 with open(sys.argv[1], encoding="utf-8") as source:
     manifest = json.load(source)
+perfil = manifest.get("perfil_seleccionado") or sys.argv[2]
+if not perfil:
+    perfil = "telefono-6gb" if sys.argv[3] in ("android", "termux") or 0 < int(sys.argv[4]) <= 6 else "otro"
 archivos = manifest.get("archivos") or manifest.get("core") or []
-sys.exit(0 if any(item.get("ruta") == "core/memoria_guardarrail.py"
-                   for item in archivos) else 1)
+sys.exit(0 if perfil == "telefono-6gb" and not any(
+    item.get("ruta") == "core/memoria_guardarrail.py" for item in archivos) else 1)
 PY
 then
-  echo "[Waix Dios] La puerta aún sirve un manifiesto anterior; usando el manifiesto del fork waixbos/waix." >&2
+  echo "[Waix Dios] El manifiesto de teléfono no incluye el guardarraíl; consultando el repositorio principal FitoGF/waix." >&2
   curl -fsSL --connect-timeout 10 --max-time 25 \
     "${RAW_BASE}/manifest.json" -o "$MANIFEST_TMP"
 fi
@@ -220,6 +223,10 @@ curl -fsSL --connect-timeout 8 --max-time 15 "${RAW_BASE}/sync.sh" -o "${STAGING
 
 echo "[Waix Dios] Ejecutando prueba fija offline en staging..."
 if [[ "$PERFIL_FINAL" == "telefono-6gb" ]]; then
+  if [[ ! -f "${STAGING}/core/memoria_guardarrail.py" ]]; then
+    echo "[Waix Dios] Error: el manifiesto no incluye el guardarraíl de memoria; no se inicia la prueba del teléfono." >&2
+    exit 1
+  fi
   python3 "${STAGING}/core/memoria_guardarrail.py" \
     --perfil "${STAGING}/profiles/${PERFIL_FINAL}.json"
 fi

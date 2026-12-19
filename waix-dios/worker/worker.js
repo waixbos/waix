@@ -1,4 +1,4 @@
-const RAW_BASE = "https://raw.githubusercontent.com/waixbos/waix/master/waix-dios";
+const RAW_BASE = "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios";
 const MANIFEST_URL = `${RAW_BASE}/manifest.json`;
 const CLONAR_URL = `${RAW_BASE}/clonar.sh`;
 const VERSION = "1.0.0";
