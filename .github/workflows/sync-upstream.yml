@@ -1,0 +1,78 @@
+name: Sincronizar con FitoGF/waix
+
+# Mantiene el fork al dia con el repositorio maestro FitoGF/waix (rama master).
+# Solo escribe en este fork; nunca toca FitoGF/waix.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository != 'FitoGF/waix'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Traer el maestro
+        run: |
+          git remote add upstream https://github.com/FitoGF/waix.git
+          git fetch upstream master
+          echo "antes:    $(git rev-parse HEAD)"
+          echo "upstream: $(git rev-parse upstream/master)"
+
+      - name: Sincronizar master
+        id: sync
+        run: |
+          set -e
+          if git merge-base --is-ancestor upstream/master HEAD; then
+            echo "resultado=al_dia" >> "$GITHUB_OUTPUT"
+            echo "El fork ya contiene todo el maestro."
+          elif git merge-base --is-ancestor HEAD upstream/master; then
+            git merge --ff-only upstream/master
+            git push origin HEAD:master
+            echo "resultado=avance_rapido" >> "$GITHUB_OUTPUT"
+          else
+            # El fork tiene commits propios (p. ej. este workflow): fusionar sin reescribir historia.
+            git config user.name "waixbos-sync"
+            git config user.email "waixbos-sync@users.noreply.github.com"
+            if git merge --no-edit upstream/master; then
+              git push origin HEAD:master
+              echo "resultado=fusion" >> "$GITHUB_OUTPUT"
+            else
+              git merge --abort || true
+              echo "resultado=conflicto" >> "$GITHUB_OUTPUT"
+              echo "::error::Conflicto al fusionar el maestro; no se cambio nada."
+              exit 1
+            fi
+          fi
+
+      - name: Verificar
+        run: |
+          git fetch origin master
+          git fetch upstream master
+          echo "fork master:     $(git rev-parse origin/master)"
+          echo "maestro master:  $(git rev-parse upstream/master)"
+          if git merge-base --is-ancestor upstream/master origin/master; then
+            echo "OK: el fork contiene todo el maestro."
+          else
+            echo "::error::El fork no contiene el maestro."; exit 1
+          fi
+          {
+            echo "### Sincronizacion del fork"
+            echo "- resultado: ${{ steps.sync.outputs.resultado }}"
+            echo "- fork master: \`$(git rev-parse origin/master)\`"
+            echo "- maestro master: \`$(git rev-parse upstream/master)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
