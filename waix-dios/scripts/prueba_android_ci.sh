@@ -101,8 +101,13 @@ tx() {
     echo "$ENVTX"
     echo "$command"
   } > "$f"
-  record_timeout 60 "adb push comando Termux ${NTX}" adb push "$f" \
-    "/data/local/tmp/tx_${NTX}.sh" > /dev/null || return $?
+  local push_output rc
+  push_output=$(record_timeout 60 "adb push comando Termux ${NTX}" adb push "$f" \
+    "/data/local/tmp/tx_${NTX}.sh" 2>&1) || {
+    rc=$?
+    printf '%s\n' "$push_output" >&2
+    return "$rc"
+  }
   record_timeout "$TX_TIMEOUT" "comando Termux ${NTX}" adb shell \
     "chmod 755 /data/local/tmp/tx_${NTX}.sh && su $APPUID /system/bin/sh /data/local/tmp/tx_${NTX}.sh"
 }
