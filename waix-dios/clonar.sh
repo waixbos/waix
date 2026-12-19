@@ -131,6 +131,14 @@ sys.exit(0 if perfil == "telefono-6gb" and not any(
 PY
 then
   echo "[Waix Dios] El manifiesto de teléfono no incluye el guardarraíl; consultando el repositorio principal FitoGF/waix." >&2
+  if [[ -z "$PERFIL" ]]; then
+    PERFIL="$(python3 - "$MANIFEST_TMP" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as source:
+    print(json.load(source).get("perfil_seleccionado") or "")
+PY
+)"
+  fi
   curl -fsSL --connect-timeout 10 --max-time 25 \
     "${RAW_BASE}/manifest.json" -o "$MANIFEST_TMP"
 fi

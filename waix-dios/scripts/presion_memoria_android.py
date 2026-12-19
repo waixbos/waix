@@ -43,6 +43,7 @@ def main() -> int:
     state_path = Path(args.state)
     release_path = Path(args.release_file)
     blocks: list[bytearray] = []
+    block = None
     allocated_mb = 0
     before_mb = memoria_disponible_mb()
     state: dict[str, object] = {
@@ -62,6 +63,8 @@ def main() -> int:
                 f"MemAvailable inicial {before_mb} MB, bajo el suelo seguro de {args.floor_mb} MB"
             )
         while memoria_disponible_mb() > args.target_mb:
+            if release_path.exists():
+                raise RuntimeError("se solicitó liberar memoria durante la reserva")
             disponible_mb = memoria_disponible_mb()
             remaining_mb = args.max_allocate_mb - allocated_mb
             if remaining_mb <= 0:
@@ -91,7 +94,6 @@ def main() -> int:
             time.sleep(POLL_SECONDS)
         if not release_path.exists():
             raise RuntimeError("se agotó el tiempo máximo de presión; se libera la memoria")
-        state["status"] = "released"
         return 0
     except (OSError, RuntimeError, KeyboardInterrupt) as exc:
         state.update({"status": "failed", "error": str(exc), "allocated_mb": allocated_mb})
@@ -99,7 +101,10 @@ def main() -> int:
         return 1
     finally:
         blocks.clear()
+        block = None
         state["available_after_release_mb"] = memoria_disponible_mb()
+        if state["status"] == "ready" and release_path.exists():
+            state["status"] = "released"
         guardar_estado(state_path, state)
 
 

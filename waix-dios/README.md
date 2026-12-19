@@ -45,6 +45,7 @@ La memoria privada vive en `datos_locales/` y nunca se sube ni se sobrescribe.
 El workflow manual `.github/workflows/prueba-android-waix-dios.yml` reserva memoria dentro del emulador hasta acercarse a 663 MB disponibles, conserva un suelo de seguridad de 576 MB y libera su proceso al terminar. Ejecuta el guardarraíl y `prueba_fija.py` offline del checkout del fork bajo presión, y adjunta `dumpsys meminfo`, el estado de reserva, el RSS pico, los logs y el resumen PASS/FAIL como `prueba-android-waix-dios`.
 
 Para ejecutarlo: GitHub → **Actions** → **Prueba Android Waix Dios** → **Run workflow**. El resultado `pixel_techo_resultado` compara la memoria disponible medida (objetivo 663 MB, con el umbral del perfil de 512 MB) y el RSS pico de la prueba con los ~663 MB libres del Pixel de 5,3 GB.
+El resumen incluye `checkout_sha256` y `liberacion_presion`; los artefactos conservan los hashes comparados, el estado final del asignador y `/proc/meminfo` tras su salida. La liberación solo pasa si el asignador indica `released`, ya no está en ejecución y se pudo leer `MemAvailable`.
 
 Validaciones locales del código:
 
