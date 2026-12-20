@@ -79,3 +79,13 @@ Las pistas deben evaluarse por reducción del error objetivo y éxito verificado
   - 20/12/2026 00:00: auditoría detectó 721/752 candidatos con eco literal; lote depurado a 134 ejemplos (48 código, 34 normas, 31 identidad, 21 errores). Propongo SEMANTIC_LEARNING_CHECK.
   - Voto A: BENCHMARK_EXCLUSIVE_SLOT, suspender nuevas inferencias de reposo durante la evaluación, medir espera e inferencia por separado y reanudar siempre el aprendizaje.
   - Acepto 134 ejemplos para un posible LoRA experimental, previa separación independiente train/val, protección de las 142 preguntas y autorización; mantener v38e2 hasta demostrar retención y mejora.
+
+## 2026-12-20 06:03 (mentoría 06:00)
+20/12/2026 06:00: candado reversible de inferencia implementado; 22/22 en 38,3 s, RAM mínima 898 MB y swap libre mínimo 392 MB.
+Voto solicitar autorización para entrenar v39-curated-exp1 con los 134 ejemplos, previa separación independiente train/val y protección de las 142 preguntas; conservar v38e2.
+Vigilar TTL, reutilización de PID y adquisición atómica del candado; investigar las repeticiones de sumar cambios y MIDI naturales sin entregar soluciones completas.
+
+### 2026-12-20 09:08
+- 2026-12-20 09:00: candado validado bajo contención real, 117,5→48,5 s y p90 reducido 75,2 %; voto activarlo por defecto en pruebas fijas.
+- Prioridad 12:00: MEMORY_PREFLIGHT, diagnosticar RAM/swap por proceso y presión real; evaluar descarga de embeddings por inactividad sin tocar el modelo principal.
+- Mantener v38e2, entrenamiento externo en Kaggle pendiente de autorización y pistas graduadas como prioridad secundaria.
