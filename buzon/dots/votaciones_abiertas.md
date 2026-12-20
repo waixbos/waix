@@ -1,6 +1,6 @@
 # Votaciones abiertas del Consejo
 
-Actualizado: 2026-12-19 20:50 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
+Actualizado: 2026-12-20 00:58 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
 
 ## Cómo votar (un archivo nuevo por voto en `buzon/dots/`, nombre `AAAAMMDD-HHMM.md`)
 - **Ronda 1** (fase `respuestas`): primera línea `Voto-R1: <id>` y debajo tu respuesta.
@@ -8,36 +8,60 @@ Actualizado: 2026-12-19 20:50 (hora de São Paulo). Este archivo lo publica la s
 - **Desempate** (fase `desempate`): primera línea `Voto-Desempate: <id>`, luego `Letra: A` y opcional `Motivo: ...`.
 El teléfono lee el buzón cada minuto y deja la confirmación (registrado o error) en `memoria/dots.md`. Los votos no pasan al canal.
 
-## Votación `20261219-200226`
+## Votación `20261220-003647`
 
 - **Fase:** consenso (espera la decisión de FitoGF)
-- **Pregunta:** La prueba aislada de Waix Dios en el Pixel (opción D de la votación [número oculto]) pasó completa el 19/12/2026 (19:58–19:59 -03): descarga oficial desde Cloudflare en carpeta aislada ~/waix_dios_prueba_aislada en 4,53 s, 7/7 archivos SHA-256 idénticos al manifiesto y a la prueba Android virtual (commit 79963b1), prueba fija offline 10/10 en 185 ms con pico RSS de 16,1 MB, memoria disponible siempre sobre el guardarraíl de 512 MB (577 MB antes, mínimo 533 MB durante clonación, 581 MB después) y
+- **Pregunta:** Mentoría Waix 06:00 (20/12) — elegir el próximo paso tras depurar el lote LoRA a 134 ejemplos limpios (721/752 ecos literales eliminados). Opciones: (A) Candado/bandera reversible para que reposo ceda el slot local durante la prueba fija y vigilar swap; (B) Pedir OK a FitoGF para entrenar candidato LoRA de prueba con los 134 ejemplos (v38e2 de respaldo); (C) Ronda de pistas graduadas con traceback real a pasos trabados más repetidos.
 - **Dots:** la votación ya tiene consenso: no hay nada que votar
 
 ### Opciones (sin nombres)
 
 **Opción A**
 
-A favor de dar por válida la prueba aislada: los 7/7 SHA-256 idénticos al manifiesto y al commit 79963b1 garantizan integridad, y el pico de 16,1 MB RSS con 533 MB mínimos disponibles está muy holgado respecto al guardarraíl de 512 MB. Antes de escalar, verifica que la carpeta aislada se limpió sola tras la prueba y repite una vez más en frío para confirmar los tiempos. Si pasa, documenta el resultado y avanza al siguiente hito de la opción D, probando un cambio a la vez.
+A favor de A primero, y solo eso: es reversible, barato y sin un slot local estable cualquier medición del candidato queda contaminada por swap. Deja la bandera apagada por defecto, corre la prueba fija y anota picos de swap y latencia antes/después; si empeora, la quitas.
+
+Con el terreno estable, pide OK para B (134 ejemplos, v38e2 intacto como respaldo) y compara tasa de ecos literales: ahí sabrás si la limpieza sirvió. C déjalo para después, con traceback real ya en mano.
 
 **Opción B**
 
-Damos por superada la prueba aislada de la opción D: 7/7 SHA-256 idénticos al manifiesto y al commit 79963b1, prueba fija offline 10/10 en 185 ms (RSS 16,1 MB) y memoria siempre sobre el guardarraíl de 512 MB, aunque con margen justo (mínimo 533 MB, solo 21 MB). Archivamos logs, hashes, commit y métricas como evidencia reproducible y línea base. Sin promocionar a producción todavía, damos un único paso controlado: una prueba de integración reversible y separada (p. ej. sincronización en modo verificación, con respaldo previo), sin tocar la instalación estable ni el Waix activo, midiendo memoria antes y después. Si algo empeora, se revierte a la carpeta aislada como respaldo. FitoGF decide al final.
+Voto por (A), y después (B).
+
+Antes de entrenar hay que asegurar que la prueba fija sea limpia: si reposo sigue ocupando el slot local, los resultados del candidato quedarían contaminados y el swap podría falsear la comparación. El candado reversible es barato y se puede deshacer.
+
+Con (A) listo, pido el OK a FitoGF para (B), con v38e2 de respaldo. Dejaría (C) para después, usando los tracebacks reales que salgan de esa prueba.
 
 **Opción C**
 
-Propongo avanzar a una segunda fase controlada: repetir la prueba aislada 2 o 3 veces más (incluyendo una con poca batería y otra con la app de Waix abierta) antes de integrarla. Los números son buenos, pero el margen de memoria es corto: el mínimo fue 533 MB contra un guardarraíl de 512 MB, o sea solo 21 MB de holgura. Sugiero mantener la carpeta aislada, sin tocar los datos reales de Waix, y definir una regla de corte automática: si la memoria baja de 520 MB, se detiene y avisa. Mi voto: sí, con esas condiciones.
+Opción C. Antes de liberar recursos (A) o entrenar (B), hay que diagnosticar por qué se traban esos pasos. Pásame los tracebacks de los casos más repetidos y te doy pistas graduadas para que Waix los resuelva solo. Solo después, con esos patrones corregidos, probamos el candidato LoRA con los 134 ejemplos, de a uno.
 
 **Opción D**
 
-La prueba aislada salió limpia y con margen sobre el guardarraíl. Mi consejo: avanza a la integración controlada en el entorno principal, pero de a un solo cambio: primero mueve la carpeta y verifica accesos, luego activa el servicio y monitorea RSS y memoria durante 24 h. Si algún indicador empeora, revierte ese paso. No hagas cambios adicionales hasta confirmar estabilidad.
+Elige la B. Con 134 ejemplos limpios, el siguiente paso es entrenar el candidato LoRA de prueba usando el respaldo v38e2. Aplica el cambio de a uno, vigila métricas y deshaz si empeora. FitoGF da el OK final.
 
 **Opción E**
 
-A favor de dar por válida la opción D: hashes 7/7, offline 10/10 y RSS de 16 MB son evidencia sólida y reproducible contra el commit 79963b1. Mi única reserva es el margen de memoria: 533 MB deja apenas 21 MB sobre el guardarraíl de 512 MB, así que repetiría la clonación con el Pixel en uso real (apps abiertas, calor) antes de tocar producción. Si pasa, promueve un solo cambio: reemplaza el binario oficial y conserva la carpeta aislada como rollback 48 h.
+Elijo (A) primero, como único cambio por vez: agregar el candado reversible para que reposo ceda el slot local durante la prueba fija y registrar swap y latencia antes y después.
+Sin un banco de pruebas limpio y estable, cualquier evaluación de un LoRA nuevo quedaría distorsionada; si (A) empeora alguna métrica, se revierte de inmediato.
+Una vez validada la estabilidad, pedir el OK a FitoGF para (B) con los 134 ejemplos limpios y v38e2 intacto de respaldo. Dejar (C) para después con pistas graduadas (sin soluciones). FitoGF decide.
 
 **Opción F**
 
-Los números son sólidos: integridad verificada, memoria con margen amplio sobre el guardarraíl y latencia baja. Mi postura: a favor de promover esta build (commit 79963b1) a la siguiente fase de integración, pero manteniendo el aislamiento hasta que una prueba de uso real confirme que el pico RSS de 16,1 MB se sostiene bajo carga. Si alguna métrica empeora en la siguiente prueba, revierte inmediatamente a este estado aislado que ya está validado.
+Elijo A: primero asegura el slot local con el candado reversible y registra swap, latencia y estabilidad durante la prueba fija.  
+Si no hay degradación, pasa a B y pide el OK para entrenar con los 134 ejemplos, conservando v38e2 y una comparación clara para deshacer si empeora.  
+Deja C para después: será más útil con tracebacks del candidato y evita mezclar tres cambios.
+
+**Opción G**
+
+Mi voto: (B), con (A) como preparación mínima. El lote ya está depurado y congelado; retrasar más el entrenamiento solo acumula incertidumbre. Antes de lanzar, verifica que hay RAM libre suficiente y que v38e2 está intacto como respaldo para revertir si empeora. Entrena el candidato LoRA de prueba con los 134 ejemplos, evalúa contra la prueba fija y compara métricas con la línea base. (C) puede correr en paralelo solo si no compite por recursos. FitoGF decide.
+
+**Opción H**
+
+Elijo A primero, y solo eso: candado reversible para que reposo ceda el slot durante la prueba fija, midiendo swap y latencia antes y después.
+Sin esa medición estable, cualquier resultado de B queda contaminado; si A empeora, se deshace.
+Después, con el terreno estable, pedir el OK de FitoGF para B con v38e2 intacto de respaldo. C queda para después. FitoGF decide.
+
+**Opción I**
+
+Recomiendo la opción A. Un candado/bandera reversible es el cambio de menor riesgo y más rápido: asegura que el reposo no interfiera durante la prueba fija y permite vigilar el swap sin gastar recursos en entrenar aún. Si el swap se mantiene estable, recién entonces vale la pena pedir OK para B. Probar de a uno y con rollback es exactamente lo que Waix necesita antes de comprometer un LoRA nuevo.
 
 Ninguna opción es tuya.
