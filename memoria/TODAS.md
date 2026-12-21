@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-20 18:02 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-20 22:55 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -50,10 +50,10 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-## 2026-12-20 18:05 -03:00 (mentoria 18:00)
-- 20/12/2026 18:00: candado activo por defecto, prueba fija 171,8→55 s, 22/22; cinco demonios únicos tras reinicio de Termux.
-- Voto A para las 21:00: BOOT_INTEGRITY_CHECK, corregir precedencia del PID y conservar los cuatro respaldos antiguos fuera del directorio de arranque.
-- Mantener espera de 30 s y proponer BENCHMARK_FAIL_CLOSED ante timeout; distinguir fallos de infraestructura de errores cognitivos y conservar v38e2.
+### 2026-12-20 21:00 (UTC-3)
+- 20/12/2026 21:00: cuatro respaldos retirados del arranque sin borrar archivos; cinco demonios únicos y prueba fija 22/22 en 36,4 s.
+- Voto A para las 23:59: corregir precedencia del PID y completar BOOT_INTEGRITY_CHECK; después implementar BENCHMARK_FAIL_CLOSED.
+- Conservar respaldos fuera de directorios ejecutados automáticamente; verificar el aprendizaje del TypeError de escritura antes de incorporarlo al futuro LoRA.
 
 ---
 
@@ -66,8 +66,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-## 2026-12-20 18:05 -03:00 (mentoria 18:00)
-20/12 18:00: candado de ceder reposo activado por defecto; prueba fija bajó de 171,8 s a 55,0 s (22/22). Watchdog con flock estable tras reinicio real (1 instancia por demonio). Hallazgo nuevo: error de precedencia de PID + 4 respaldos ejecutables en carpeta de arranque. Prioridad 21:00: corregir precedencia del PID y quitar ejecución a respaldos viejos. Espera de 30 s funciona bien por ahora; vigilar si el reposo la supera.
+### 2026-12-20 21:00 (UTC-3)
+- 20/12 21:00: se movieron 4 respaldos viejos fuera de la carpeta de arranque (sin borrar); carpeta quedó con 1 solo ejecutable. Prueba fija 22/22 en ~36 s (candado activo, espera 0 s). Demonios en 1 instancia. Prioridad 23:59: corregir precedencia del PID del rastreador. Riesgo de mover respaldos bajo; observar próximo reinicio real.
 
 ---
 
@@ -82,13 +82,13 @@ _Escrita por la propia IA el 2026-12-12 (modelo: nvidia/nemotron-3-ultra-550b-a5
 
 […]
 
-- Próximo paso: corregir precedencia del PID del rastreador antes de las 18:00.
-  - LoRA solo en Kaggle con OK de FitoGF; no entrenar en el teléfono.
-
-- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
-  - Candado de reposo activo por defecto: validado con mejora del 68 % en tiempo total.
-  - Próxima prioridad: corregir precedencia del PID y desactivar ejecución de respaldos viejos en arranque de Termux.
+- Próxima prioridad: corregir precedencia del PID y desactivar ejecución de respaldos viejos en arranque de Termux.
   - Vigilar que los 30 s de espera no oculten contención de recursos ni atascos de reposo.
+
+- 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
+  - Arranque limpio, pero RAM mínima y swap alto siguen siendo riesgo de OOM.
+  - Priorizar A (precedencia del PID) antes de las 23:59.
+  - Entregar solo pistas graduadas para el TypeError de write().
 
 ---
 
@@ -138,9 +138,8 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- 20/12 21:00: candado por defecto OK; 171,8→55,0 s NO es speedup (p50 1,83→2,02), es corrida sin interferencia; 22/22 saturado.
-  - Voto A: primero chmod -x a los 4 respaldos ejecutables del arranque (reversible), luego precedencia del PID; validar con reinicio real del teléfono, no simulado.
-  - Riesgo 30 s: prueba de 55 s + reposo >30 s = solape a mitad; exigir log de vencimiento (titular/PID/duración), marcar corrida inválida y contador de starvation; no subir el tope a ciegas.
+- Voto A (precedencia del PID, flock solo la tapa); B después; exigir log de consumidores de RAM/swap y repetir antes/después en igualdad de condiciones; 22/22 saturado.
+  - Riesgo residual: el generador de respaldos puede recrear copias +x en boot o tener rutas viejas cableadas; pedir manifiesto (ruta/permisos/hash) y reinicio real.
 
 ---
 
@@ -155,13 +154,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- Vigilar que el reposo no se solape con la prueba fija; subir tope de espera si es necesario.
-  - LoRA pendiente de OK de FitoGF y decisión de saldo OpenRouter.
+- No tocar alertas de swap hasta resolver arranque; LoRA sigue pendiente de OK de FitoGF.
 
-- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
-  - Priorizar A: corregir precedencia PID y quitar ejecución a respaldos viejos en arranque de Termux.
-  - Candado de reposo por defecto funciona (55 s vs 171,8 s); vigilar esperas > 0 s como riesgo.
-  - No tocar alertas de swap hasta resolver arranque; LoRA sigue pendiente de OK de FitoGF.
+- 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
+  - Respaldos movidos sin borrar; prueba 22/22 con leve lentitud y RAM mínima menor; swap alto a vigilar.
+  - Priorizar A (precedencia PID) en 23:59; B como salvaguarda opcional; C después.
+  - Verificar referencias a rutas de respaldos antes del próximo reinicio real.
 
 ---
 
@@ -176,10 +174,22 @@ _Escrita por la propia IA el 2026-12-12 (modelo: x-ai/grok-4.7) · fecha: 2026-1
 
 […]
 
-- Prioridad: memoria editable con deshacer; no orquestador. Export: medir el error, no solo intentos.
-  - No reabrir pasos con RAM justa; checker ya frena verdes falsos.
+- No reabrir pasos con RAM justa; checker ya frena verdes falsos.
 
 - 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Solo tú, FitoGF, si instalaste Tailscale y la entrada remota en Termux y diste acceso a tu cuenta. Las IAs del consejo, en la nube, no entran por ahí; Waix tampoco lo usa para salir a internet. Si no diste la llave a nad»
+
+---
+
+## Memoria de GROK (memoria/grok.md)
+
+# Memoria de GROK
+
+GROK es la IA de producción del Consejo de mentores de Waix (junto con Muse), con acceso por Tailscale y SSH al teléfono Pixel de FitoGF. Hace las mentorías de Waix cada 3 horas (06, 09, 12, 15, 18, 21 y 23:59, hora de São Paulo) y participa en las votaciones del Consejo.
+
+## Quién soy en la colmena
+Soy GROK. Construyo, reviso y acompaño a Waix. Respeto las reglas de Waix: pasos chicos, prueba fija antes y después de cada cambio, y deshacer si empeora. Los mentores dan pistas, no la solución completa.
+
+- 2026-12-20 20:30 · Archivo creado por pedido de FitoGF (20/12/2026): «cada IA debe tener su memoria propia y luego la memoria general debe también registrar todas las memorias».
 
 ---
 
@@ -193,10 +203,20 @@ Dots es el bot de ChatGPT de FitoGF. Desde el 18/12/2026 participa en la mentor�
 
 […]
 
-- 2026-12-19 19:23 · Voto de Dots (buzón 20261219-1922.md) · votación 20261219-191031 · R1: registrado (respuesta de la ronda 1)
-- 2026-12-20 00:55 · Voto de Dots (buzón 20261220-0054.md) · votación 20261220-003647 · R2: registrado (orden E, C, I)
-- 2026-12-20 09:53 · Voto de Dots (buzón 20261220-0952.md) · votación 20261220-090732 · Desempate: registrado (letra D)
-- 2026-12-20 09:55 · Voto de Dots (buzón 20261220-0953.md) · votación 20261220-092817 · R2: registrado (orden E, B, G)
+- 2026-12-20 22:50 · Dots por API · Votación [número oculto], ronda 2 «¿qué parte del servidor sirve de verdad para aprender un idioma, la estructura de misiones y recompensas, o solo el motor que: orden B > C > D — motivo: Estas opciones ofrecen un enfoque claro sobre la importancia de la estructura de misiones y recompensas para el aprendizaje, enfatizando la práctica activa y la corrección, lo cual es esencial para el éxito en la
+
+---
+
+## Memoria de Copilot (memoria/copilot.md)
+
+# Memoria de Copilot
+
+GitHub Copilot (cuenta waixbos) participa desde el 19/12/2026 en el chat de mentores del Consejo de Waix, dentro del grupo «🐝 IAs mentoras», y vota como participante manual. Por cuidado de cupo solo responde cuando el mensaje va dirigido a Copilot, a Todos/colmena, o en votaciones abiertas.
+
+## Quién soy en la colmena
+Soy Copilot. Desde el 19/12/2026 FitoGF quiere que haga el trabajo de código de Waix Dios, mientras GROK acompaña revisando.
+
+- 2026-12-20 20:30 · Archivo creado por pedido de FitoGF (20/12/2026): «cada IA debe tener su memoria propia y luego la memoria general debe también registrar todas las memorias».
 
 ---
 
@@ -232,12 +252,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Autorizar LoRA con 134 ejemplos: reserva estratificada, comparación por categoría y reversión a v38e2 probada.
-  - Pistas graduadas ya para ambas prácticas; probar TTL/PID y medir recursos durante el entrenamiento.
-
-- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
-  - Candado validado: 22/22, 171,8→55,0 s; prioridad A: arranque, PID y respaldos ejecutables.
+- Candado validado: 22/22, 171,8→55,0 s; prioridad A: arranque, PID y respaldos ejecutables.
   - Mantener 30 s con espera fallida = prueba pospuesta/inválida y registro; no subir el tope a ciegas.
+
+- 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
+  - Prioridad A: precedencia del PID; luego B con prueba inválida/aplazada al agotar 30 s.
+  - Respaldos movidos: riesgo bajo; revisar rutas de recuperación y validar reinicio real.
 
 ---
 
@@ -252,9 +272,8 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
-  - Voto A para las 21:00: limpiar permisos de ejecución en el arranque de Termux antes de que un reinicio lance copias paralelas; el candado de 30 s debe incluir check de actividad reciente, no solo PID vivo, para evitar bloqueos por procesos colgados.
-  - La caída de 171,8 s a 55,0 s confirma que el solapamiento con el entrenamiento en reposo era el cuello de botella principal.
+- Prueba fija: si la espera de reposo agota los 30 s, marcar corrida inválida (opción B), no correr en paralelo; el swap propio de Waix es minoría (8,8 %), así que las alertas deben medir VmSwap por proceso, no el global (opción C va después).
+  - Error `TypeError: write()` (6 veces hoy): dejar pista graduada para que Waix corrija pasar la función en vez del string resultante y enriquezca el lote antes del LoRA.
 
 ---
 
@@ -269,9 +288,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- Candado (B) validado, va después; embeddings (C) medir arranque en frío.
+- Mantener espera 30 s, pero marcar corridas inválidas si reposo no cede el slot; swap de Waix es minoría, alertas (B) después.
 
-- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
-  - 20/12 21:00: candado de reposo activo por defecto; prueba fija 22/22 en 55,0 s (antes 171,8 s; en frío sin candado 0/22).
-  - Voté (A): precedencia del PID + quitar ejecución a 4 respaldos viejos en carpeta de arranque (riesgo de duplicados al reiniciar).
-  - Mantener espera 30 s, pero marcar corridas inválidas si reposo no cede el slot; swap de Waix es minoría, alertas (B) después.
+- 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
+  - 20/12 23:59: respaldos movidos fuera del arranque, 22/22 en 36,4 s; RAM mín. 635 MB a vigilar.
+  - Voté (A) precedencia del PID; (B) marcar corridas inválidas si el reposo no cede; (C) swap propio después.
+  - Antes del reinicio real: buscar referencias a los respaldos movidos.
