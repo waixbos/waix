@@ -87,3 +87,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 ## 2026-12-26 12:05 -03
 26/12 12:00: salud recuperada (batería 40 % cargando, RAM 937 MB). Parches de tubería rota y reintento del vigilante aplicados y revertidos porque prueba fija bajó a 21/22; tras revertir sigue 21/22 por posible contaminación de caché de prefijo en pregunta 4 de identidad. Prioridad: desactivar reutilización de caché en prueba fija para determinismo. Re-aplicar parches solo tras validar 22/22 estable. Revisar duplicados de procesos (35 cerca del límite).
 [2 fuentes]
+
+### 2026-12-26 15:05
+- 26/12 15:00: prueba fija determinista (sin caché de prefijo + semilla fija) validada: 22/22 idénticas en ~80 s. Parches de estabilidad (captura de tubería rota + reintento vigilante) re-aplicados y medidos sin regresión. Swap sigue 95-100 %. Prioridad: descarga condicional del modelo principal cuando swap >90 %. Pista para JS: no usar document/window en consola Node. Corrida con caché solo al tocar el servidor del modelo.
