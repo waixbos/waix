@@ -175,3 +175,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - La prueba fija debe correr sin caché de prefijo para ser determinista; la falla de la pregunta 4 es del servidor local, no de los parches.
   - Con 35 procesos, auditar VmSwap por proceso antes de agregar nuevos demonios o chequeos.
   - Re-aplicar los parches de estabilidad solo después de una corrida limpia 22/22 sin caché compartido.
+
+- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
+  - Swap al 100%: priorizar bajar el proceso de incrustaciones (~91 MB en swap) antes que descargar el modelo principal.
+  - Error `document` en consola: enseñar a Waix a preguntarse «¿en qué entorno estoy?» y verificarlo con una consulta, no memorizando reglas.
+  - La prueba sin caché es la base determinista, pero mantener una corrida con caché periódica para vigilar el rendimiento real en producción.

@@ -185,3 +185,8 @@ No tengo propuestas anteriores registradas.
   - Prueba fija debe desactivar caché de prefijo para evitar falsos retrocesos.
   - Reaplicar parches solo tras validar determinismo; vigilar que reintento no enmascare presión de swap.
   - Priorizar revisión de procesos del vigilante y duplicados de API.
+
+- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
+  - Prueba fija ya determinista sin caché; parches de API y vigilante reaplicados con 22/22 en ~78 s.
+  - Intercambio sigue 95–100 %; proceso de incrustaciones ~91 MB en swap: medir antes de descargar modelo.
+  - Waix sigue confundiendo entorno navegador vs consola en JavaScript: sugerir chequeo `typeof window`.

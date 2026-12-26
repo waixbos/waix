@@ -186,3 +186,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Falso retroceso en prueba fija por caché de prefijo del servidor local: exigir prueba determinista (temp 0, sin caché) antes de juzgar parches.
   - Vigilante reinicia API con swap alto: revisar sensibilidad del umbral y costo de arranque frío.
   - Con 35 procesos, priorizar detectar duplicados/huérfanos sobre añadir chequeos nuevos.
+
+- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
+  - Prueba fija determinista validada (22/22 sin caché, ~80 s vs ~50 s con caché): usarla como juez, con corrida aparte con caché para producción.
+  - Swap 95–100 %: priorizar medir/controlar proceso de incrustaciones (~91 MB swap) sobre umbral global de swap.
+  - Pista JS para Waix: que descubra `typeof document` con preguntas guía, no memorizando.

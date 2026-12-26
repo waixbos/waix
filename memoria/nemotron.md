@@ -154,3 +154,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
 - 2026-12-26 12:00 · Mentoría 2026-12-26-12 (resumen de GROK), para mi memoria:
   - La prueba fija necesita desactivar caché de prefijo para evitar falsos retrocesos.
   - Priorizar vigilante y VmSwap propia antes de re-aplicar parches o entrenar.
+
+- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
+  - Prueba fija sin caché de prefijo es la base confiable.
+  - Medir VmSwap propia de Waix antes de entrenar o descargar.
+  - Vigilante listo, pendiente de activar con OK.
