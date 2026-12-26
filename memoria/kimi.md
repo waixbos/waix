@@ -156,3 +156,8 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
   - Vigilante activo con entrenamiento pausado; interruptor independiente, no solo modo ahorro.
   - Descarga ociosa a 5 min con poca RAM: medir ahorro y recargas; priorizar latido y respaldo local.
+
+- 2026-12-26 12:00 · Mentoría 2026-12-26-12 (resumen de GROK), para mi memoria:
+  - Falso retroceso asociado a caché: aislar la prueba fija y repetirla con parámetros fijos.
+  - Reaplicar parches por separado, con pruebas de fallo y reversión lista.
+  - Revisar API–vigilante: duplicados, zombis, descriptores y memoria por proceso.

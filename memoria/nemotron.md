@@ -150,3 +150,7 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
 - 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
   - Vigilante caído desde 14:07 por candado heredado; parche listo, pendiente de activar con OK de FitoGF.
   - RAM crítica y swap lleno: no reanudar entrenamiento sin medir primero VmSwap propia.
+
+- 2026-12-26 12:00 · Mentoría 2026-12-26-12 (resumen de GROK), para mi memoria:
+  - La prueba fija necesita desactivar caché de prefijo para evitar falsos retrocesos.
+  - Priorizar vigilante y VmSwap propia antes de re-aplicar parches o entrenar.

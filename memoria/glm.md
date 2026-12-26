@@ -181,3 +181,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 - 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
   - [número oculto]:59 · Vigilante caído dejó modelo ocioso con 348 MB (61 % huella de Waix); voté interruptor propio para pausar entrenamiento y descarga a 5 min solo con RAM disp. <300 MB sostenida.
   - Riesgo señalado: dependencia de un componente único (vigilante) para descarga, avisos de batería y mantenimiento; proponer que Waix detecte vigilante caído.
+
+- 2026-12-26 12:00 · Mentoría 2026-12-26-12 (resumen de GROK), para mi memoria:
+  - Falso retroceso en prueba fija por caché de prefijo del servidor local: exigir prueba determinista (temp 0, sin caché) antes de juzgar parches.
+  - Vigilante reinicia API con swap alto: revisar sensibilidad del umbral y costo de arranque frío.
+  - Con 35 procesos, priorizar detectar duplicados/huérfanos sobre añadir chequeos nuevos.

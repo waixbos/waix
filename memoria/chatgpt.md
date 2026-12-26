@@ -119,3 +119,8 @@ Separar presión global, consumo propio e impacto en rendimiento; mantener umbra
 - 25/12/2026 21:00: confirmada la herencia del descriptor `flock` advertida el 20/12; corrección aislada validada y PID del rastreador corregido. v38e2 mantiene 22/22.
 - Voto medir memoria primero y mantener pausadas las prácticas con 326–377 MB disponibles y swap lleno; propongo `WATCHDOG_SAFE_MODE` para separar supervisión y aprendizaje.
 - Propongo `WATCHDOG_HEARTBEAT` mediante el relanzador existente cada 15 minutos, sin nuevos demonios; verificar respaldo local y resolver cuota externa sin borrar archivos ni generar gastos.
+
+## 2026-12-26 12:05 -03
+26/12/2026 12:00: RAM recuperada a 937 MB; parches de API y vigilante revertidos por 21/22, pero el mismo fallo de identidad persistió tras revertir.
+Voto BENCHMARK_DETERMINISTIC_MODE: temperatura cero, semilla fija, aislamiento del caché KV y diagnóstico de la pregunta 4 antes de reaplicar los parches individualmente.
+Investigar los 35 procesos, especialmente hijos huérfanos de API y vigilante; mantener v38e2, interruptor independiente de aprendizaje y descarga adaptativa pendientes.
