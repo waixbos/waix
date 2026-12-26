@@ -124,3 +124,8 @@ Separar presión global, consumo propio e impacto en rendimiento; mantener umbra
 26/12/2026 12:00: RAM recuperada a 937 MB; parches de API y vigilante revertidos por 21/22, pero el mismo fallo de identidad persistió tras revertir.
 Voto BENCHMARK_DETERMINISTIC_MODE: temperatura cero, semilla fija, aislamiento del caché KV y diagnóstico de la pregunta 4 antes de reaplicar los parches individualmente.
 Investigar los 35 procesos, especialmente hijos huérfanos de API y vigilante; mantener v38e2, interruptor independiente de aprendizaje y descarga adaptativa pendientes.
+
+### 2026-12-26 15:05
+- 26/12/2026 15:00: prueba sin caché reproducible, 22/22 respuestas idénticas en tres corridas; parches de API y vigilante aceptados, última evaluación en 78,1 s.
+- Voto interruptor independiente de entrenamiento y EMBEDDINGS_ADAPTIVE_RESIDENCY antes de reducir la residencia del modelo principal; medir recuperación real de memoria y coste de recarga.
+- Propongo JS_RUNTIME_MISMATCH para separar lógica, entorno e interfaz, y dos perfiles independientes de evaluación: referencia sin caché y producción con caché.

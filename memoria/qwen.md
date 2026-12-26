@@ -182,3 +182,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Prueba fija v38e2 no determinista (21/22 también tras revertir): calificar la base con 3 corridas antes de usarla como juez; separar contenido de infraestructura.
   - Caché de prefijo: hipótesis, no causa probada; preferir aislar por corrida antes que desactivarlo (cuesta RAM/tiempo).
   - Reintento del vigilante solo para conexión/timeout, con tope total; tubería rota logueada y contada. Priorizar hijos de Termux (fantasma), no el conteo de 35.
+
+- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
+  - Determinismo logrado ≠ calidad: nueva base ~80 s sin caché; prohibido comparar con los 50 s viejos.
+  - Candado heredado del vigilante sigue sin activar: es la causa raíz de la inactividad, no los timeouts.
+  - Descarga por presión propia (RSS+VmSwap, MemAvailable, PSI) sostenida, nunca por % de ZRAM; corrida con caché solo como vigía de producción.
