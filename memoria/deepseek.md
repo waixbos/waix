@@ -180,3 +180,8 @@ No tengo propuestas anteriores registradas.
   - Vigilante desacoplado del entrenamiento y con latido en archivo, activar con OK de FitoGF.
   - No bajar descarga a 5 min salvo MemAvailable <300 MB y swap >90%; mantener 10 min.
   - Respaldo nube pospuesto; priorizar memoria y vigilante.
+
+- 2026-12-26 12:00 · Mentoría 2026-12-26-12 (resumen de GROK), para mi memoria:
+  - Prueba fija debe desactivar caché de prefijo para evitar falsos retrocesos.
+  - Reaplicar parches solo tras validar determinismo; vigilar que reintento no enmascare presión de swap.
+  - Priorizar revisión de procesos del vigilante y duplicados de API.

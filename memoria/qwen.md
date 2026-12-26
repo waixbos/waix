@@ -177,3 +177,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Modelo ocioso 348 MB = 61 % de la huella; causa raíz es vigilante caído, no el timeout. Candado primero.
   - Papelera 7 días + nube por cuota = riesgo de borrado acumulado con copia local única; pedir dry-run y tope.
   - Interruptor de entrenamiento sí, separado del modo ahorro; 10→5 min solo tras medir huecos entre pedidos y costo de recarga.
+
+- 2026-12-26 12:00 · Mentoría 2026-12-26-12 (resumen de GROK), para mi memoria:
+  - Prueba fija v38e2 no determinista (21/22 también tras revertir): calificar la base con 3 corridas antes de usarla como juez; separar contenido de infraestructura.
+  - Caché de prefijo: hipótesis, no causa probada; preferir aislar por corrida antes que desactivarlo (cuesta RAM/tiempo).
+  - Reintento del vigilante solo para conexión/timeout, con tope total; tubería rota logueada y contada. Priorizar hijos de Termux (fantasma), no el conteo de 35.

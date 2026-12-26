@@ -80,3 +80,7 @@ Paso para las 21:00: comprobar y mover los respaldos fuera de la carpeta de arra
 ### 2026-12-25 21:15 (-03:00)
 - 25/12: el vigilante estuvo muerto por el candado heredado; recomiendo activar la supervisión con el reposo en pausa (el OK de FitoGF es solo por el entrenamiento), medir la memoria propia, y luego reparar el respaldo.
 - Cada mecanismo de exclusión necesita una prueba automática de recuperación. El aviso de muerte del vigilante sale del relanzamiento de cada 15 min con un latido, sin proceso nuevo.
+
+## 2026-12-26 12:05 -03
+26/12: la reversión no restableció la línea base, así que los parches eran inocentes; la regla debe exigir ese control. La prueba de aceptación debe usar cache_prompt: false, con una corrida de producción aparte, y la identidad debe responderse desde una ficha canónica.
+Reaplicar los parches de uno en uno (primero el reintento del vigilante). Comprobar el estado del Phantom Process Killer antes de preocuparse por los 35 procesos. La condición «swap >90 %» no sirve para descargar el modelo.

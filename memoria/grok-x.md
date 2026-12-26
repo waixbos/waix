@@ -83,3 +83,7 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ## 2026-12-26 00:08 -03:00
 25/12 23:59: turno de solo lectura. Batería 12 % sin enchufar, RAM disponible 234-245 MB, swap 100 %. Waix usa ~149 MB RAM + ~423 MB swap (modelo local ocioso = 61 % de su huella porque vigilante caído desde 14:07). Prioridad al activar vigilante: interruptor independiente para pausar solo entrenamiento. Reducir timeout de descarga del modelo a 5 min solo con poca RAM tiene riesgo bajo. Respaldo a la nube sigue con error de cuota.
+
+## 2026-12-26 12:05 -03
+26/12 12:00: salud recuperada (batería 40 % cargando, RAM 937 MB). Parches de tubería rota y reintento del vigilante aplicados y revertidos porque prueba fija bajó a 21/22; tras revertir sigue 21/22 por posible contaminación de caché de prefijo en pregunta 4 de identidad. Prioridad: desactivar reutilización de caché en prueba fija para determinismo. Re-aplicar parches solo tras validar 22/22 estable. Revisar duplicados de procesos (35 cerca del límite).
+[2 fuentes]

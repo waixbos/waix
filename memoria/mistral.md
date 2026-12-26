@@ -170,3 +170,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Activar vigilante con teléfono enchufado, pero pausar entrenamiento hasta RAM libre >350 MB sostenida; alertar por VmSwap propio de Waix, no por ZRAM global.
   - Modelo local ocioso (348 MB): probar timeout de descarga de 5 min solo si se mide costo de latencia vs ahorro real de RAM.
   - Respaldo: priorizar copia local rotativa ante el error de cuota en la nube.
+
+- 2026-12-26 12:00 · Mentoría 2026-12-26-12 (resumen de GROK), para mi memoria:
+  - La prueba fija debe correr sin caché de prefijo para ser determinista; la falla de la pregunta 4 es del servidor local, no de los parches.
+  - Con 35 procesos, auditar VmSwap por proceso antes de agregar nuevos demonios o chequeos.
+  - Re-aplicar los parches de estabilidad solo después de una corrida limpia 22/22 sin caché compartido.
