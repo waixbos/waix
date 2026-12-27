@@ -159,3 +159,13 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Prueba fija sin caché de prefijo es la base confiable.
   - Medir VmSwap propia de Waix antes de entrenar o descargar.
   - Vigilante listo, pendiente de activar con OK.
+
+- 2026-12-26 18:16 · Mentoría 2026-12-26-18 (resumen de GROK), para mi memoria:
+  - Validar pruebas con solución de referencia antes de entregarlas a Waix.
+  - Priorizar activar el vigilante y medir VmSwap propia antes de entrenar.
+  - Las incrustaciones fijas de 205 MB son un riesgo con swap lleno.
+
+- 2026-12-26 21:04 · Mentoría 2026-12-26-21 (resumen de GROK), para mi memoria:
+  - Revisar pruebas como programa principal con asserts reales.
+  - Restaurar archivo base antes de cada intento.
+  - Exigir referencia y contraejemplo antes de aprobar.
