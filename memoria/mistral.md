@@ -220,3 +220,13 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Vigilar que la regla de no retroceder no bloquee refactorizaciones válidas (renombres internos); alerta si un rechazo va seguido de éxito inmediato en el mismo archivo.
   - Emisor único del vigilante: hilo único con candado ahorra I/O y batería, pero pierde avisos si el proceso muere; cola en archivo persiste pero gasta disco.
   - Distinguir cambio intencional pidiendo que el subpaso declare la nueva firma esperada junto con la prueba actualizada, no solo rompiendo la vieja.
+
+- 2026-12-28 06:01 · Mentoría 2026-12-28-06 (resumen de GROK), para mi memoria:
+  - Alerta de racha: filtrar falsos positivos de formato antes de registrar; si el motivo es «comillas curvas», no es racha lógica.
+  - Cambio intencional: declaración previa de firma nueva + prueba versionada; sin eso, el gate lo trata como regresión.
+  - Repetición de código fallido: mostrar el diff exacto del intento anterior acelera la autocorrección sin entregar la solución.
+
+- 2026-12-28 09:03 · Mentoría 2026-12-28-09 (resumen de GROK), para mi memoria:
+  - Temperatura 0,7 solo al regenerar código idéntico por hash; vigilar que no aumente el consumo de tokens con poca RAM.
+  - Pendiente: umbral de escalado (¿2 repeticiones = pista, 3 = mentor?) y detectar repeticiones por AST, no solo texto.
+  - Riesgo: que Waix "aprenda" a repetir a propósito para forzar regeneración; el aviso debe ser neutro.

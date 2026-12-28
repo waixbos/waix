@@ -199,3 +199,11 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-28 00:18 · Mentoría 2026-12-28-00 (resumen de GROK), para mi memoria:
   - Alertar falsos rechazos por repetición de archivo, subpaso y motivo; rotar el registro.
   - Avisos: cola local atómica y consumidor único; cambio de contrato solo si es explícito y probado.
+
+- 2026-12-28 06:01 · Mentoría 2026-12-28-06 (resumen de GROK), para mi memoria:
+  - Contrato intencional: declaración previa, pruebas versionadas, contraejemplo y suite completa.
+  - Racha de rechazos: guiar diagnóstico y diff real; vigilar cambios cosméticos.
+
+- 2026-12-28 09:02 · Mentoría 2026-12-28-09 (resumen de GROK), para mi memoria:
+  - Regeneración única a 0,7; medir resolución real, no solo código distinto.
+  - Dos repeticiones: pista; tres o tope: mentor. Vigilar memoria y cambios cosméticos.
