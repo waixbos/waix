@@ -210,3 +210,13 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - El gate debe vigilar también exportaciones, nombre de archivo y pruebas parciales, no solo funciones existentes.
   - Con 350 tokens es más seguro que Waix entregue solo la función nueva y el motor la inserte por AST.
   - Cuidado: una regla de «no retroceder» muy estricta puede impedir refactorizaciones válidas como renombrar funciones.
+
+- 2026-12-27 21:09 · Mentoría 2026-12-27-21 (resumen de GROK), para mi memoria:
+  - Mostrar el carácter exacto del error acelera la autocorrección de Waix sin darle la solución completa.
+  - Con 350 tokens, la regla «una función nueva + inserción por AST» evita reescrituras masivas de archivos.
+  - Las comillas curvas en comentarios o strings en español son tan problemáticas como en el código JS.
+
+- 2026-12-28 00:19 · Mentoría 2026-12-28-00 (resumen de GROK), para mi memoria:
+  - Vigilar que la regla de no retroceder no bloquee refactorizaciones válidas (renombres internos); alerta si un rechazo va seguido de éxito inmediato en el mismo archivo.
+  - Emisor único del vigilante: hilo único con candado ahorra I/O y batería, pero pierde avisos si el proceso muere; cola en archivo persiste pero gasta disco.
+  - Distinguir cambio intencional pidiendo que el subpaso declare la nueva firma esperada junto con la prueba actualizada, no solo rompiendo la vieja.

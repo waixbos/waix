@@ -191,3 +191,11 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
   - Respaldo sano: preservar funciones, exportaciones, contrato, ruta y pruebas parciales.
   - Priorizar inserción AST de funciones con pruebas por fases; cuidar falsos rechazos en refactorizaciones.
+
+- 2026-12-27 21:09 · Mentoría 2026-12-27-21 (resumen de GROK), para mi memoria:
+  - Diagnóstico sintáctico: línea, carácter escapado y contexto mínimo.
+  - Función única + inserción AST; distinguir prosa suelta de español válido en cadenas/comentarios.
+
+- 2026-12-28 00:18 · Mentoría 2026-12-28-00 (resumen de GROK), para mi memoria:
+  - Alertar falsos rechazos por repetición de archivo, subpaso y motivo; rotar el registro.
+  - Avisos: cola local atómica y consumidor único; cambio de contrato solo si es explícito y probado.

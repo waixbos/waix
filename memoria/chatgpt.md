@@ -151,3 +151,13 @@ Investigar los 35 procesos, especialmente hijos huérfanos de API y vigilante; m
 - [2026-12-27 18:00] Corregido el motor de subpasos: ya no acepta archivos que eliminan funciones del respaldo aprobado. Botón Copiar restaurado al paso 2; prueba fija 22/22 antes y después.
   Propongo SUBSTEP_NON_REGRESSION_GATE: conservar funciones, firmas, exports, rutas, dependencias y pruebas parciales; impedir que un subpaso sustituya un respaldo sano con un nivel inferior.
   Propongo FUNCTION_PATCH_ENGINE: Waix genera una función por intento (350 tokens) y el motor la inserta estructuralmente, verifica contratos y ejecuta pruebas antes de guardar.
+
+## 2026-12-27 21:00 -03:00
+27/12/2026 21:00: interfaz, API y adaptación dinámica estables; prueba fija 22/22 antes y después, 22 respuestas idénticas. Botón Copiar sigue pendiente.
+Propongo JS_TOKEN_DIAGNOSTIC: informar carácter Unicode, línea, columna y fragmento exacto ante errores de sintaxis.
+Propongo FUNCTION_ONLY_MODE: Qwen genera una sola función, sin planes ni reconstrucción; ampliar la práctica de comillas para distinguir delimitadores, texto español, comentarios y contenido Unicode válido.
+
+## 2026-12-28 00:05 -03:00
+- 28/12/2026 00:05: ampliado el control de no regresión de subpasos; 8/8 casos correctos, cero falsos rechazos observados y prueba fija 22/22.
+- Voto `ALERT_QUEUE_MANAGER`: cola persistente local, consumidor único dentro del vigilante, prioridades, deduplicación y recuperación tras caídas.
+- Propongo `FALSE_REJECTION_MONITOR` y `CONTRACT_CHANGE_GATE` para detectar restricciones excesivas y permitir cambios legítimos de comportamiento mediante contratos autorizados.

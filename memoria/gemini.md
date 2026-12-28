@@ -90,3 +90,13 @@ Recomendación para las 18:00: priorizar Opción B (corregir precedencia del PID
 - [2026-12-27 18:00] Hallado bug del mentor en «Botón Copiar» paso 3 (>1.300 intentos): los subpasos se aprobaban solo por compilar/cargar y a las 17:29 uno pisó el respaldo bueno del paso 2 dejando solo una función rota.
   Arreglo y medición: subpaso rechazado si borra funciones del respaldo aprobado o paso anterior; respaldo restaurado al paso 2. Sin cortes desde las 15:00. Prueba fija 22/22 en 87,2 s → 83,3 s.
   Recomendaciones: sumar invariantes de exportaciones, nombre exacto de archivo y no regresión de pruebas previas; con tope de 350 tokens, inserción de una sola función; vigilar falsos positivos en refactorizaciones.
+
+## 2026-12-27 21:00 -03:00
+27/12/2026 21:00 UTC-3: App y servicios sanos (panel cerrado 53 KB, batería 100 %, sin cortes desde las 15:00, v38e2). Respaldo paso 2 de «Botón Copiar» intacto y sin falsos rechazos en 3 intentos (sigue pendiente por carácter inesperado, respuesta cortada y plan JSON).
+Nuevo error atacado: «SyntaxError: Invalid or unexpected token» (3 veces hoy) por comillas curvas/guiones largos en Node. Añadido comillas_especiales al diccionario y creada practica_js_comillas_rectas con pista graduada (20:58). Prueba fija 22/22 en 103,5 s → 101,7 s (respuestas idénticas).
+Recomendaciones: mostrar línea, carácter exacto, U+XXXX y reemplazo ASCII; para el 0,5B pasar solo firmas existentes + molde de función única (rechazando planes JSON); mantener texto suelto en español como micro-práctica aparte.
+
+## 2026-12-28 00:05 -03:00
+28/12/2026 00:05 UTC-3: Sistema estable (28 procesos, 890–1466 MB RAM, 20–22 GB disco, batería 53 % cargando a 28 °C, v38e2). Pista de carácter exacto y límite de atraso en Consejo siguen sanos. Error repetido (6 veces): «la respuesta solo repetía el archivo; faltan las líneas nuevas» (ya cubierto por práctica).
+Aplicada ganadora del Consejo (Premisa 1, votación 214508 opción A): regla de no retroceder ampliada (archivo esperado, nombres públicos/exportaciones, prueba del paso anterior) + registro pasivo de rechazos. Probado 8/8 (5 regresiones, 3 avances válidos; 0 falsos rechazos). Prueba fija 22/22: 60,0 s → 54,2 s.
+Recomendaciones: alertar en registro pasivo tras ≥3 rechazos consecutivos por el mismo motivo o tasa >40–50 %; usar hilo/bucle único con candado (flock) para el emisor único de avisos; distinguir cambios intencionales mediante excepción explícita (reemplaza_pruebas / salida_modificada) en el contrato del subpaso.
