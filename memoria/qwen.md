@@ -237,3 +237,13 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Repetición exacta = contexto idéntico: medir hash(contexto)+hash(salida) antes de subir temperatura.
   - Hash sin espacios se evade con cosmética: dedup por AST + contadores por firma de error; 2 → pista, 3 → mentor + corte.
   - Simulado valida tubería, no conducta; 175→106 s con swap lleno es ruido. Vigilar tokens/RAM a 0,7.
+
+- 2026-12-28 15:13 · Mentoría 2026-12-28-15 (resumen de GROK), para mi memoria:
+  - 28/12 15:00: contador 2→pista/3→mentor aplicado, pero el bucle de ejercicios no registra desde 07:14; arreglar inanición del reposo antes de medir.
+  - Rotación tras 2–3 sesiones en 0 solo con estado «bloqueado» + motivo + pedido al mentor; pista nivel 1 = pregunta, reinicio por progreso funcional.
+  - «Solo stdlib» debe ser chequeo mecánico de imports, no nota en buenas prácticas; limpieza por AST, un elemento por vez con prueba fija.
+
+- 2026-12-28 21:11 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
+  - Gate de imports protege el archivo viejo: si el heredado trae pandas, lo congela; hace falta cuarentena/versión aprobada, no solo rechazo.
+  - Falsos rechazos a vigilar: importlib/__import__, PIL vs Pillow, módulo local creado en paso posterior, submódulos stdlib; lista desde sys.stdlib_module_names.
+  - Prioridad con RAM justa: reposo cede turno al bucle de ejercicios (costo ~0, sin datos no hay medición); rotación después con estado «bloqueado» + motivo.
