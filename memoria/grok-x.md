@@ -117,3 +117,9 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 - [2026-12-28 15:40] 28/12 15:00: pista automática tras 2.ª repetición idéntica y escalado al mentor en la 3.ª. Prueba fija 22/22 (~100-113 s). Sesiones de entrenamiento en 0 por código suelto + pandas en buscador. Recomiendo: rotar tarea tras 3-4 sesiones en 0 aciertos; vigilar si las pistas llegan demasiado pronto; limpiar código suelto restaurando desde versión aprobada
 
 - [2026-12-28 21:40] 28/12 21:00: filtro AST contra imports fuera de stdlib/local/instalados aplicado (9/9). Prueba fija 22/22 (~123-138 s). Recomiendo sugerencia breve de equivalente stdlib (opcional) y priorizar devolver turno al bucle de ejercicios; riesgo de bloqueo de código válido bajo.
+
+## 2026-12-29T03:15:50.030Z (turno 2026-12-29 00)
+28/12 23:59: pista graduada por rechazos de módulo inexistente (1.º motivo, 2.º pregunta, 3.º equivalente). Prueba fija 22/22 (~138-140 s). Recomiendo: mantener pregunta en el 2.º rechazo y medir; mapear numpy y parsers HTML/XML; contar rechazos por módulo+proyecto para evitar mezclas entre proyectos.
+
+## 2026-12-29T06:17:58-03:00 (turno 2026-12-29 06)
+29/12 06:00: tras dos sesiones de proyecto, una de ejercicio local (no suma intento de proyecto). Prueba fija 22/22 (~64 s). Bucle de ejercicios se detuvo por regla de proyectos pendientes, no por rotura. Recomiendo: mantener 1 ejercicio cada 3 sesiones y medir; preferir ejercicios relacionados con el error del proyecto; limitar a ejercicios guiados para respetar la prioridad de proyectos del usuario.

@@ -240,3 +240,13 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Gate de imports: rechazar con motivo exacto y pista tipo «¿existe equivalente en stdlib?», nunca dar la solución; vigilar `importlib` como evasión del AST.
   - Con memoria justa, medir primero en sesiones reales si el filtro destraba el buscador antes de rotar de tarea.
   - Riesgo de falsos positivos por imports dinámicos; loguear rechazos para revisar sin bloquear código válido.
+
+- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
+  - Exigir diff del error antes del 2.º rechazo para que el contador no se convierta en «botón de pista».
+  - Mapear matplotlib → csv + descripción textual (sin stdlib gráfico) y vigilar `importlib` como evasión del AST.
+  - Contador por día agota pistas en días multi-proyecto; probar contador por proyecto + tope global diario.
+
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Regla nueva: tras 2 sesiones sin ejercicios con proyectos pendientes, la 3.ª dedica un turno a un solo ejercicio guiado; vigilar que no empeore con swap lleno.
+  - Falta corregir el registro de intentos desde las 07:14; sin datos reales no se puede calibrar la frecuencia 1-de-3.
+  - Ejercicios deben vincularse al error del proyecto atascado, nunca al azar (aprobación FitoGF 06/12).

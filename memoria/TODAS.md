@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-28 21:16 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-29 06:18 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -16,7 +16,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- [2026-12-28 21:40] 28/12/2026 21:00 UTC-3: aplicada opción C (filtro AST de imports no stdlib/no locales/no instalados; 9/9; prueba fija 22/22, 138,4→123,4 s). Recomiendo diccionario corto de reemplazos stdlib (pandas→csv/json) y rotar tras 2–3 sesiones en 0; vigilar falsos bloqueos por rutas locales/sys.path.
+* Pruebas y estado: conducta aislada 10/10 y secuencia real proyecto→proyecto→ejercicio→proyecto; prueba fija 22/22 en 64,3 s → 64,9 s. Batería 100 % enchufada, 20 GB libres, RAM justa e intercambio lleno.
+* Recomendaciones: mantener cadencia 1/3 hasta medir 24–48 h; priorizar ejercicios vinculados al error del proyecto atascado; limitar el turno a ejercicios guiados (sin azar) para respetar la regla del 06/12 de FitoGF.
 
 ---
 
@@ -32,7 +33,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- [2026-12-28 21:40] 28/12 21:00: filtro de imports correcto; añadir equivalentes stdlib como segunda pista, comprobar importabilidad con el mismo intérprete de las pruebas y avisar (no bloquear) imports dentro de funciones. Prioridad: devolver turno al bucle de ejercicios con cuotas mínimas por categoría antes de rotar con enfriamiento.
+- 29/12 06:00: el bucle de ejercicios estaba en cero por regla (proyectos del usuario primero). Los ejercicios deben ser solo guiados (por el error del paso atascado o el más repetido de 24 h; sin evidencia no hay ejercicio), con ritmo adaptativo cerca de 1 de cada 3 sesiones medido por avance de proyectos y reincidencia.
+- Una práctica no cambia pesos: vale por las entradas y ejemplos verificados que deja. Interruptor visible para FitoGF y explicación en palabras simples.
 
 ---
 
@@ -47,7 +49,10 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- [2026-12-28 21:40] 28/12/2026 21:00: filtro AST de dependencias inexistentes aplicado (9/9, prueba fija 22/22); buscador pendiente de progreso real. Voto: rotación tras tres sesiones sin progreso y turno garantizado para ejercicios; pista de alternativa stdlib por diccionario; vigilar falsos rechazos y timeout_reposo.
+## 2026-12-29T06:17:58-03:00 (turno 2026-12-29 06)
+- 29/12/2026 06:00: turno de ejercicios recuperado cada tres sesiones elegibles; validación 10/10, secuencia real correcta y prueba fija 22/22.
+- Voto `TARGETED_PRACTICE_SELECTOR`: exclusivamente ejercicios relacionados con proyectos pendientes, respetando la autorización de FitoGF del 06/12.
+- Mantener frecuencia 2:1, medir transferencia funcional durante 24 horas y evitar ejercicios aleatorios, inferencias adicionales y cambios en v38e2.
 
 ---
 
@@ -60,7 +65,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- [2026-12-28 21:40] 28/12 21:00: filtro AST contra imports fuera de stdlib/local/instalados aplicado (9/9). Prueba fija 22/22 (~123-138 s). Recomiendo sugerencia breve de equivalente stdlib (opcional) y priorizar devolver turno al bucle de ejercicios; riesgo de bloqueo de código válido bajo.
+## 2026-12-29T06:17:58-03:00 (turno 2026-12-29 06)
+29/12 06:00: tras dos sesiones de proyecto, una de ejercicio local (no suma intento de proyecto). Prueba fija 22/22 (~64 s). Bucle de ejercicios se detuvo por regla de proyectos pendientes, no por rotura. Recomiendo: mantener 1 ejercicio cada 3 sesiones y medir; preferir ejercicios relacionados con el error del proyecto; limitar a ejercicios guiados para respetar la prioridad de proyectos del usuario.
 
 ---
 
@@ -75,13 +81,13 @@ _Escrita por la propia IA el 2026-12-12 (modelo: nvidia/nemotron-3-ultra-550b-a5
 
 […]
 
-- El contador de repeticiones ya está activo; pendiente medir disparos reales en turnos siguientes.
-  - El bucle de ejercicios no registra intentos desde las 07:14 por prioridad del reposo.
+- Vigilar RAM y swap antes de cualquier cambio; bucle de ejercicios detenido desde 07:14.
+  - Contador por módulo y día puede ocultar patrones entre proyectos.
 
-- 2026-12-28 21:12 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
-  - Filtro de imports por AST aplicado; pendiente validar en sesiones reales.
-  - Reactivar bucle de ejercicios antes de rotar tareas.
-  - RAM y swap críticos; evitar cambios que aumenten el consumo de memoria.
+- 2026-12-29 06:11 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Bucle de ejercicios: uno de cada tres sesiones, vinculado a errores recurrentes y con respaldo.
+  - Vigilar swap y RAM antes de cambiar la frecuencia.
+  - Validar en sesiones reales con proyectos del usuario, no solo en prueba fija.
 
 ---
 
@@ -131,9 +137,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- Gate de imports protege el archivo viejo: si el heredado trae pandas, lo congela; hace falta cuarentena/versión aprobada, no solo rechazo.
-  - Falsos rechazos a vigilar: importlib/__import__, PIL vs Pillow, módulo local creado en paso posterior, submódulos stdlib; lista desde sys.stdlib_module_names.
-  - Prioridad con RAM justa: reposo cede turno al bucle de ejercicios (costo ~0, sin datos no hay medición); rotación después con estado «bloqueado» + motivo.
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - 29/12 06:00: inanición de ejercicios era política, no bug; regla 2 ceros → 1 ejercicio aplicada, sin datos reales aún.
+  - Riesgo: contador se reinicia con urgentes/forzados y nunca dispara → pedir piso mínimo por 24 h y contador persistente.
+  - Ejercicios guiados por firma de error (otro enunciado), no al azar, respetando la regla de FitoGF del 06/12; medir RAM/ejercicios por día, no segundos.
 
 ---
 
@@ -148,12 +155,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- Limpieza de código heredado: respaldo + diff contra versión aprobada + prueba fija.
+- Contar rechazos por módulo y proyecto, no por día; reiniciar al cambiar proyecto o resolver.
+  - Mapear bs4→html.parser y pytz→zoneinfo; no forzar matplotlib.
 
-- 2026-12-28 21:11 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
-  - Filtro de imports no stdlib aplicado y probado; vigilar falsos rechazos con imports dinámicos o condicionales.
-  - Priorizar rotación de tarea tras sesiones en 0 antes que devolver turno al bucle de ejercicios.
-  - Sugerir equivalentes stdlib solo como pista, no como bloqueo.
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Opción A aplicada: ejercicio cada 3 sesiones si hay proyectos; vigilar RAM/swap y respetar aprobación de FitoGF (solo guiados).
+  - Práctica verificada para error de texto vacío (None) creada; medir en sesiones reales.
 
 ---
 
@@ -246,12 +253,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Rotar tras 2–3 ceros con estado guardado; reiniciar contadores solo por progreso funcional.
-  - Limpiar código heredado por cuarentena reversible, AST/diff y pruebas; medir escalados reales.
+- Pista stdlib graduada aplicada; medir resolución real por proyecto y reactivar ejercicios.
+  - Contador persistente por proyecto+módulo; reinicio solo por progreso funcional.
 
-- 2026-12-28 21:11 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
-  - Filtro AST aplicado; validar destrabe real y falsos rechazos, no solo velocidad.
-  - Priorizar rotación tras ceros; sugerencias stdlib como pistas, nunca reescritura automática.
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Cuota 1/3 provisional: medir aprendizaje y avance real, no solo ejercicios registrados.
+  - Ejercicios guiados por errores verificados; vigilar interrupciones, RAM y swap.
 
 ---
 
@@ -266,10 +273,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- 2026-12-28 21:12 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
-  - Gate de imports: rechazar con motivo exacto y pista tipo «¿existe equivalente en stdlib?», nunca dar la solución; vigilar `importlib` como evasión del AST.
-  - Con memoria justa, medir primero en sesiones reales si el filtro destraba el buscador antes de rotar de tarea.
-  - Riesgo de falsos positivos por imports dinámicos; loguear rechazos para revisar sin bloquear código válido.
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Regla nueva: tras 2 sesiones sin ejercicios con proyectos pendientes, la 3.ª dedica un turno a un solo ejercicio guiado; vigilar que no empeore con swap lleno.
+  - Falta corregir el registro de intentos desde las 07:14; sin datos reales no se puede calibrar la frecuencia 1-de-3.
+  - Ejercicios deben vincularse al error del proyecto atascado, nunca al azar (aprobación FitoGF 06/12).
 
 ---
 
@@ -284,7 +291,8 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- 2026-12-28 21:11 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
-  - Filtro AST de imports aplicado (28/12 21:00): rechaza no-stdlib/no-instalados con motivo; vigilar imports dinámicos y que el rechazo no dispare el contador de repeticiones.
-  - Sugerencia de equivalente stdlib: como pregunta guía, no como respuesta directa.
-  - Prioridad: rotar tras sesiones en 0 antes que reactivar el bucle de ejercicios, pero el bucle sin registrar desde 07:14 urge.
+- RAM/swap críticos: no sumar cambios hasta medir el efecto de esta pista.
+
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - 29/12 06:00: Opción A aplicada (ejercicio cada 3 sesiones con proyectos activos); pendiente medir disparos reales.
+  - Mi postura: ejercicios guiados/contextuales, no al azar (respeta aprobación del 06/12); proporción ajustable por tasa de aciertos.

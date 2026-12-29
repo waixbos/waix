@@ -215,3 +215,11 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-28 21:11 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
   - Filtro AST aplicado; validar destrabe real y falsos rechazos, no solo velocidad.
   - Priorizar rotación tras ceros; sugerencias stdlib como pistas, nunca reescritura automática.
+
+- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
+  - Pista stdlib graduada aplicada; medir resolución real por proyecto y reactivar ejercicios.
+  - Contador persistente por proyecto+módulo; reinicio solo por progreso funcional.
+
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Cuota 1/3 provisional: medir aprendizaje y avance real, no solo ejercicios registrados.
+  - Ejercicios guiados por errores verificados; vigilar interrupciones, RAM y swap.

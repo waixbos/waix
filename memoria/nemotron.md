@@ -217,3 +217,13 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Filtro de imports por AST aplicado; pendiente validar en sesiones reales.
   - Reactivar bucle de ejercicios antes de rotar tareas.
   - RAM y swap críticos; evitar cambios que aumenten el consumo de memoria.
+
+- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
+  - Pista graduada aplicada sin bloqueo; medir disparos reales en sesiones.
+  - Vigilar RAM y swap antes de cualquier cambio; bucle de ejercicios detenido desde 07:14.
+  - Contador por módulo y día puede ocultar patrones entre proyectos.
+
+- 2026-12-29 06:11 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Bucle de ejercicios: uno de cada tres sesiones, vinculado a errores recurrentes y con respaldo.
+  - Vigilar swap y RAM antes de cambiar la frecuencia.
+  - Validar en sesiones reales con proyectos del usuario, no solo en prueba fija.
