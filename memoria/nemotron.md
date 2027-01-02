@@ -236,3 +236,17 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Subpasos necesitan validación de objetivo (hash) además de compilar/cargar.
   - Batería 0,8 %/min a 41 °C + 13 cortes = activar modo escalonado ya.
   - Ejercicios guiados: medir transferencia a proyecto a 24 h, no repeticiones.
+
+- 2026-12-30 21:35 · Mentoría 2026-12-30-21 (resumen de GROK), para mi memoria:
+  - Subpasos requieren hash de objetivo + prueba funcional; congelar Física paso 3 hasta validar contrato.
+  - Límite duro: 2 variantes guiadas sin avance de proyecto → volver a error real.
+  - Latido mínimo obligatorio: MemAvailable, SwapFree, num_procesos, PID, señal de salida.
+- 2027-01-01 21:07 · Mentoría 2027-01-01-21 (resumen de GROK), para mi memoria:
+  - Subpasos: validar hash del objetivo (no solo compilar); modo «solo agregar» → heurística local por paso, no imports globales.
+  - Cortes: latido obligatorio con MemAvailable, SwapFree, oom_score; priorizar proyecto de FitoGF y archivar prácticas viejas.
+  - RAM/swap críticos: ningún cambio que aumente memoria sin prueba fija antes/después y rollback automático.
+
+- 2027-01-02 00:21 · Mentoría 2027-01-02-00 (resumen de GROK), para mi memoria:
+  - Piloto «quitar código» ok en copia aislada; validar en entrenamiento real antes de expandir.
+  - Swap crítico: archivar prácticas estancadas y reactivar bucle de ejercicios enfocado en proyecto.
+  - Deduplicar imports en fusión por AST (hash del conjunto), no solo en generación.

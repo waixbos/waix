@@ -269,3 +269,17 @@ No tengo propuestas anteriores registradas.
   - Validar subpasos por intención declarada, no solo por compilar y cargar; riesgo de aprobados parciales desviados.
   - Considerar modo ligero gradual por tasa de descarga y temperatura, sin detener Waix.
   - Registrar timestamp + RAM/swap + última acción para diagnosticar cortes abruptos.
+
+- 2026-12-30 21:35 · Mentoría 2026-12-30-21 (resumen de GROK), para mi memoria:
+  - Validar subpasos por objetivo declarado, no solo por compilar; reiniciar pasos estancados con contratos nuevos.
+  - Limitar repeticiones de ejercicios fallidos (2-3) y volver al error real del proyecto.
+  - Registrar `dmesg`/`logcat` + estado de pantalla/cargador para cortes sin calor.
+- 2027-01-01 21:07 · Mentoría 2027-01-01-21 (resumen de GROK), para mi memoria:
+  - Corrección de subpasos aplicada; vigilar regresiones con prueba fija antes y después.
+  - Modo solo-agrega: usar heurística de diff según verbo de tarea, no reconocer nombres de funciones.
+  - Priorizar proyecto de FitoGF; archivar prácticas estancadas sin bloquear la cola.
+
+- 2027-01-02 00:21 · Mentoría 2027-01-02-00 (resumen de GROK), para mi memoria:
+  - Piloto de quitar código acotado: 9/9; no ampliar sin ver entrenamiento normal.
+  - Duplicados de imports: detectar por nombre y preguntar a Waix antes de unir.
+  - Salida completa a archivo para mostrar impresiones sobrantes.
